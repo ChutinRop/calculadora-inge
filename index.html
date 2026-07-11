@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Una calculadora web minimalista, elegante y moderna con modo oscuro, funciones avanzadas y registro de historial.">
+    <title>Aura Calc - Calculadora Minimalista y Moderna</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for clean iconography -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Ambient Background Glows -->
+    <div class="ambient-glow bg-glow-1"></div>
+    <div class="ambient-glow bg-glow-2"></div>
+
+    <main class="calculator-container">
+        <!-- Calculator Frame -->
+        <article class="calculator-card" id="calc-card">
+            <!-- Header section -->
+            <header class="calculator-header">
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    <h1>AURA</h1>
+                </div>
+                <div class="header-controls">
+                    <button class="icon-btn" id="theme-toggle" title="Cambiar tema" aria-label="Cambiar tema">
+                        <ion-icon name="moon-outline" id="theme-icon"></ion-icon>
+                    </button>
+                    <button class="icon-btn" id="history-toggle" title="Ver historial" aria-label="Ver historial">
+                        <ion-icon name="time-outline"></ion-icon>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Screen Display Area -->
+            <section class="calculator-screen">
+                <div class="expression-area" id="expression-display" aria-live="polite"></div>
+                <div class="result-area" id="result-display" aria-live="polite">0</div>
+            </section>
+
+            <!-- Keypad Area -->
+            <section class="calculator-keypad">
+                <!-- Row 1: Actions / Utilities -->
+                <button class="key key-control" id="key-clear" data-action="clear">AC</button>
+                <button class="key key-control" id="key-backspace" data-action="backspace" aria-label="Borrar último caracter">
+                    <ion-icon name="backspace-outline"></ion-icon>
+                </button>
+                <button class="key key-control" id="key-percent" data-val="%">%</button>
+                <button class="key key-operator" id="key-divide" data-val="/" aria-label="Dividir">÷</button>
+
+                <!-- Row 2: Sci/Numbers -->
+                <button class="key key-sci" id="key-power" data-val="^" aria-label="Elevar a la potencia">xʸ</button>
+                <button class="key key-num" id="key-7" data-val="7">7</button>
+                <button class="key key-num" id="key-8" data-val="8">8</button>
+                <button class="key key-num" id="key-9" data-val="9">9</button>
+                <button class="key key-operator" id="key-multiply" data-val="*" aria-label="Multiplicar">×</button>
+
+                <!-- Row 3: Sci/Numbers -->
+                <button class="key key-sci" id="key-sqrt" data-action="sqrt" aria-label="Raíz cuadrada">√</button>
+                <button class="key key-num" id="key-4" data-val="4">4</button>
+                <button class="key key-num" id="key-5" data-val="5">5</button>
+                <button class="key key-num" id="key-6" data-val="6">6</button>
+                <button class="key key-operator" id="key-subtract" data-val="-" aria-label="Restar">−</button>
+
+                <!-- Row 4: Sci/Numbers -->
+                <button class="key key-sci" id="key-negate" data-action="negate" aria-label="Cambiar signo">±</button>
+                <button class="key key-num" id="key-1" data-val="1">1</button>
+                <button class="key key-num" id="key-2" data-val="2">2</button>
+                <button class="key key-num" id="key-3" data-val="3">3</button>
+                <button class="key key-operator" id="key-add" data-val="+" aria-label="Sumar">+</button>
+
+                <!-- Row 5: Dec/Zero/Equals -->
+                <button class="key key-sci" id="key-parenthesis" data-action="parenthesis" aria-label="Paréntesis">( )</button>
+                <button class="key key-num" id="key-0" data-val="0">0</button>
+                <button class="key key-num" id="key-decimal" data-val=".">.</button>
+                <button class="key key-equals" id="key-equals" data-action="calculate" aria-label="Calcular resultado">=</button>
+            </section>
+        </article>
+
+        <!-- History Drawer -->
+        <aside class="history-drawer" id="history-drawer">
+            <header class="drawer-header">
+                <h2>Historial</h2>
+                <div class="drawer-actions">
+                    <button class="icon-btn" id="clear-history" title="Borrar historial" aria-label="Borrar historial">
+                        <ion-icon name="trash-outline"></ion-icon>
+                    </button>
+                    <button class="icon-btn" id="history-close" title="Cerrar historial" aria-label="Cerrar historial">
+                        <ion-icon name="close-outline"></ion-icon>
+                    </button>
+                </div>
+            </header>
+            <div class="drawer-content" id="history-list">
+                <!-- Dynamic history items go here -->
+                <div class="empty-state">No hay operaciones recientes</div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
